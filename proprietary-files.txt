@@ -1321,7 +1321,6 @@ system_ext/lib64/lib-imscamera.so|49ead972646b09d700556d63676673b3e8af2036|e01f1
 system_ext/etc/permissions/qcrilhook.xml|30397e293b2c40e6b7a1d11c2a615cdd05de625a
 system_ext/etc/permissions/telephony_system-ext_privapp-permissions-qti.xml|0c2f4ac9156b94c3cf969b3790f33653bc110560
 system_ext/framework/qcrilhook.jar|82bbdce1136e2c6dc5e130ed9cda3a8158d84d49
-system_ext/framework/qti-telephony-common.jar|fa16245957fa5cc9f9ac8eb6c730d479df817165
 system_ext/lib/vendor.qti.hardware.mwqemadapter@1.0.so|435cc06f1f79867781a73a9126bce8b535ba126c
 system_ext/lib64/vendor.qti.hardware.mwqemadapter@1.0.so|3876f866f9dc53b1a06a39bffff7f4437da76128
 -system_ext/priv-app/qcrilmsgtunnel/qcrilmsgtunnel.apk|1c0afa4800345577374cdac6a929f44eb000f129
