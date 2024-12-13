@@ -195,6 +195,7 @@ PRODUCT_BOOT_JARS += \
 # Init scripts
 PRODUCT_PACKAGES += \
     fstab.qcom \
+    fstab.qcom_ramdisk \
     init.qcom.early_boot.sh \
     init.qcom.post_boot.sh \
     init.qti.dcvs.sh \
