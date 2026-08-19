@@ -111,16 +111,16 @@ PRODUCT_PACKAGES += \
     libgralloc.qti
 
 PRODUCT_PACKAGES += \
-    android.frameworks.displayservice@1.0_32 \
     android.hardware.graphics.composer@2.1-service \
     android.hardware.graphics.mapper@3.0-impl-qti-display \
     android.hardware.graphics.mapper@4.0-impl-qti-display \
-    android.frameworks.displayservice@1.0 \
     vendor.qti.hardware.display.allocator-service \
     vendor.qti.hardware.memtrack-service
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/others/display_id_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_0.xml
+
+$(call soong_config_set_bool,surfaceflinger,register_displayservice,true)
 
 # Doze
 PRODUCT_PACKAGES += \
