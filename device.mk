@@ -90,10 +90,6 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-impl:32 \
     android.hardware.camera.provider@2.4-service
 
-# Configstore
-PRODUCT_PACKAGES += \
-    disable_configstore
-
 # ConsumerIR
 PRODUCT_PACKAGES += \
     android.hardware.ir-service.wayne
