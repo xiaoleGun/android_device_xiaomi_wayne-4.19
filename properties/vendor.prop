@@ -102,7 +102,6 @@ vendor.video.disable.ubwc=1
 # Display
 debug.sf.disable_backpressure=1
 debug.sf.enable_hwc_vds=1
-debug.sf.hw=1
 debug.sf.latch_unsignaled=1
 ro.hardware.vulkan=adreno
 ro.hardware.egl=adreno
@@ -126,7 +125,7 @@ ro.vendor.qti.va_aosp.support=1
 
 # IMS
 persist.dbg.volte_avail_ovr=1
-persist.dbg.vt_avail_ovr=1 
+persist.dbg.vt_avail_ovr=1
 persist.dbg.wfc_avail_ovr=1
 
 # Media
@@ -144,7 +143,6 @@ ro.vendor.extension_library=libqti-perfd-client.so
 persist.radio.multisim.config=dsds
 persist.vendor.data.iwlan.enable=true
 persist.vendor.data.mode=concurrent
-persist.sys.fflag.override.settings_provider_model=false
 persist.vendor.radio.apm_sim_not_pwdn=1
 persist.vendor.radio.atfwd.start=true
 persist.vendor.radio.custom_ecc=1
