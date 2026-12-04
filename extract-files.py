@@ -9,7 +9,6 @@ from extract_utils.fixups_blob import (
     blob_fixups_user_type,
 )
 from extract_utils.fixups_lib import (
-    lib_fixup_remove,
     lib_fixups,
     lib_fixups_user_type,
 )
@@ -58,14 +57,9 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.ims.factory@1.0',
         'vendor.qti.hardware.mwqemadapter@1.0',
         'vendor.qti.ims.rcsconfig@1.0',
+        'vendor.qti.ims.rcsconfig@2.0',
         'vendor.qti.imsrtpservice@3.0',
     ): lib_fixup_vendor_suffix,
-    (
-        'libOmxCore',
-        'libsdmutils',
-        'libwfdcommonutils_proprietary',
-        'libwfdmmservice',
-    ): lib_fixup_remove,
 }
 
 blob_fixups: blob_fixups_user_type = {
@@ -77,7 +71,10 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(
             b'\xdb\xf8\x00\x10\x08\x9a\x49\x6b\xc6\xe9\x04\x21',
             b'\xdb\xf8\x00\x10\x08\x9a\x89\x6c\xc6\xe9\x04\x21',
-        ),
+        )
+        .remove_needed('libhidltransport.so'),
+    ('vendor/lib/libmmcamera2_stats_modules.so', 'vendor/lib/libvidhance_gyro.so', 'vendor/lib64/hw/fingerprint.fpc.default.so'): blob_fixup()
+        .remove_needed('libhidltransport.so'),
     'vendor/lib/libMiWatermark.so': blob_fixup()
         .add_needed('libpiex_shim.so'),
     'vendor/lib/libmmcamera_faceproc.so': blob_fixup()
@@ -87,14 +84,22 @@ blob_fixups: blob_fixups_user_type = {
     ('system_ext/lib64/lib-imscamera.so', 'system_ext/lib64/lib-imsvideocodec.so'): blob_fixup()
         .add_needed('libgui_shim.so'),
     'vendor/bin/mlipayd@1.1': blob_fixup()
-        .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so'),
+        .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so')
+        .remove_needed('libhidltransport.so'),
     ('vendor/lib64/libmlipay.so', 'vendor/lib64/libmlipay@1.1.so'): blob_fixup()
         .remove_needed('vendor.xiaomi.hardware.mtdservice@1.0.so')
+        .remove_needed('libhidltransport.so')
         .binary_regex_replace(b'/system/etc/firmware', b'/vendor/firmware'),
     ('vendor/lib64/vendor.xiaomi.hardware.mlipay@1.1.so', 'vendor/lib64/vendor.xiaomi.hardware.mlipay@1.0.so', 'vendor/lib64/libvendor.goodix.hardware.fingerprint@1.0.so', 'vendor/lib64/com.fingerprints.extension@1.0.so'): blob_fixup()
-        .replace_needed('libhidlbase.so', 'libhidlbase-v32.so'),
-    ('vendor/lib64/libwvhidl.so', 'vendor/lib64/mediadrm/libwvdrmengine.so'): blob_fixup()
-        .add_needed('libcrypto_shim.so')
+        .replace_needed('libhidlbase.so', 'libhidlbase-v32.so')
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so'),
+    ('vendor/bin/hw/android.hardware.gatekeeper@1.0-service-qti', 'vendor/bin/hw/android.hardware.keymaster@3.0-service-qti', 'vendor/lib/hw/android.hardware.gatekeeper@1.0-impl-qti.so', 'vendor/lib/hw/android.hardware.keymaster@3.0-impl-qti.so', 'vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl-qti.so', 'vendor/lib64/hw/android.hardware.keymaster@3.0-impl-qti.so', 'vendor/lib64/hw/vendor.qti.hardware.soter@1.0-impl.so', 'vendor/lib64/libvendor.goodix.hardware.fingerprint@1.0-service.so'): blob_fixup()
+        .remove_needed('libhidltransport.so')
+        .remove_needed('libhwbinder.so'),
+    'vendor/bin/mm-pp-dpps': blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2_1.so')
+        .remove_needed('libhidltransport.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
