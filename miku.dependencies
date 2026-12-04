@@ -2,13 +2,13 @@
   { 
     "repository"   : "Miku_vendor_xiaomi_wayne",
     "target_path"  : "vendor/xiaomi/wayne",
-    "branch"       : "Blooming",
+    "branch"       : "Cinderella",
     "remote"       : "diva"
   },
   {
     "repository"   : "Miku_kernel_xiaomi_wayne",
     "target_path"  : "kernel/xiaomi/wayne",
-    "branch"       : "Blooming",
+    "branch"       : "Cinderella",
     "remote"       : "diva"
   }
 ]
