@@ -26,3 +26,8 @@ ro.lmk.thrashing_limit_decay=10
 ro.lmk.swap_free_low_percentage=10
 ro.lmk.kill_heaviest_task=true
 ro.lmk.kill_timeout_ms=100
+
+# ZRAM
+ro.zram.mark_idle_delay_mins=60
+ro.zram.first_wb_delay_mins=180
+ro.zram.periodic_wb_delay_hours=24

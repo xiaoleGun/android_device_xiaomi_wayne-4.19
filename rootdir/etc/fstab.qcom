@@ -32,3 +32,4 @@ vendor                                                   /vendor              ex
 /dev/block/bootdevice/by-name/persist                    /mnt/vendor/persist  ext4    nosuid,nodev,barrier=1,noatime                                                                  wait,check
 /dev/block/bootdevice/by-name/boot                       /boot                emmc    defaults                                                                                        defaults
 /dev/block/bootdevice/by-name/recovery                   /recovery            emmc    defaults                                                                                        recoveryonly
+/dev/block/zram0                                         none                 swap    defaults                                                                                        zramsize=50%,max_comp_streams=8,zram_backingdev_size=512M
