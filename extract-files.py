@@ -39,9 +39,6 @@ lib_fixups: lib_fixups_user_type = {
     (
         'com.qualcomm.qti.dpm.api@1.0',
         'com.qualcomm.qti.imscmservice@1.0',
-        'com.qualcomm.qti.imscmservice@1.0',
-        'com.qualcomm.qti.imscmservice@1.0',
-        'com.qualcomm.qti.imscmservice@1.0',
         'com.qualcomm.qti.uceservice@2.0',
         'com.qualcomm.qti.uceservice@2.1',
         'com.qualcomm.qti.uceservice@2.2',
