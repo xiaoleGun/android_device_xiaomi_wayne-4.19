@@ -1,25 +1,27 @@
 //
 // Copyright (C) 2016 The Android Open Source Project
+// Copyright (C) 2026 The LineageOS Project
 //
 // SPDX-License-Identifier: Apache-2.0
 //
 
 cc_binary {
-    name: "android.hardware.ir@1.0-service.wayne",
-    defaults: ["hidl_defaults"],
+    name: "android.hardware.ir-service.wayne",
     relative_install_path: "hw",
-    init_rc: ["android.hardware.ir@1.0-service.wayne.rc"],
-    vintf_fragments: ["android.hardware.ir@1.0-service.wayne.xml"],
+    init_rc: ["android.hardware.ir-service.wayne.rc"],
+    vintf_fragments: ["android.hardware.ir-service.wayne.xml"],
     srcs: [
         "ConsumerIr.cpp",
         "service.cpp",
     ],
     shared_libs: [
         "libbase",
+        "libbinder_ndk",
+        "libcutils",
         "libhardware",
-        "libhidlbase",
+        "liblog",
         "libutils",
-        "android.hardware.ir@1.0",
+        "android.hardware.ir-V1-ndk",
     ],
     vendor: true,
 }

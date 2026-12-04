@@ -96,7 +96,7 @@ PRODUCT_PACKAGES += \
 
 # ConsumerIR
 PRODUCT_PACKAGES += \
-    android.hardware.ir@1.0-service.wayne
+    android.hardware.ir-service.wayne
 
 # Control groups and task profiles
 PRODUCT_COPY_FILES += \

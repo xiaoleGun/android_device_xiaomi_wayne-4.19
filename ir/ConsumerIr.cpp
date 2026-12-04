@@ -1,23 +1,22 @@
 /*
  * Copyright (C) 2016 The Android Open Source Project
+ * Copyright (C) 2026 The LineageOS Project
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
 #define LOG_TAG "ConsumerIrService.wayne"
 
-#include <android-base/logging.h>
-
-#include <hardware/hardware.h>
-#include <hardware/consumerir.h>
-
 #include "ConsumerIr.h"
 
-namespace android {
-namespace hardware {
-namespace ir {
-namespace V1_0 {
-namespace implementation {
+#include <android-base/logging.h>
+#include <hardware/hardware.h>
+#include <unistd.h>
+
+#include <string>
+#include <vector>
+
+namespace aidl::android::hardware::ir {
 
 ConsumerIr::ConsumerIr() : mDevice(nullptr) {
     const hw_module_t* hw_module = nullptr;
@@ -37,7 +36,7 @@ ConsumerIr::ConsumerIr() : mDevice(nullptr) {
     }
 
     ret = hw_module->methods->open(hw_module, CONSUMERIR_TRANSMITTER,
-                                   (hw_device_t**)&mDevice);
+                                   reinterpret_cast<hw_device_t**>(&mDevice));
     if (ret < 0 || mDevice == nullptr) {
         LOG(FATAL) << "Can't open consumer IR transmitter (class " << name
                    << "), error: " << ret;
@@ -46,45 +45,51 @@ ConsumerIr::ConsumerIr() : mDevice(nullptr) {
 
 ConsumerIr::~ConsumerIr() {
     if (mDevice != nullptr) {
-        mDevice->common.close((hw_device_t*)mDevice);
+        mDevice->common.close(reinterpret_cast<hw_device_t*>(mDevice));
         mDevice = nullptr;
     }
 }
 
-// Methods from ::android::hardware::consumerir::V1_0::IConsumerIr follow.
-Return<bool> ConsumerIr::transmit(int32_t carrierFreq, const hidl_vec<int32_t>& pattern) {
-    return mDevice->transmit(mDevice, carrierFreq, pattern.data(), pattern.size()) == 0;
-}
+::ndk::ScopedAStatus ConsumerIr::getCarrierFreqs(
+        std::vector<ConsumerIrFreqRange>* _aidl_return) {
+    if (mDevice == nullptr) {
+        return ::ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
+    }
 
-Return<void> ConsumerIr::getCarrierFreqs(getCarrierFreqs_cb _hidl_cb) {
     int32_t len = mDevice->get_num_carrier_freqs(mDevice);
     if (len < 0) {
-        _hidl_cb(false, {});
-        return Void();
+        _aidl_return->clear();
+        return ::ndk::ScopedAStatus::fromServiceSpecificError(len);
     }
 
-    consumerir_freq_range_t* rangeAr = new consumerir_freq_range_t[len];
-    bool success = (mDevice->get_carrier_freqs(mDevice, len, rangeAr) >= 0);
-    if (!success) {
-        delete[] rangeAr;
-        _hidl_cb(false, {});
-        return Void();
+    std::vector<consumerir_freq_range_t> rangeAr(static_cast<size_t>(len));
+    if (mDevice->get_carrier_freqs(mDevice, len, rangeAr.data()) < 0) {
+        _aidl_return->clear();
+        return ::ndk::ScopedAStatus::fromServiceSpecificError(-1);
     }
 
-    hidl_vec<ConsumerIrFreqRange> rangeVec;
-    rangeVec.resize(len);
+    _aidl_return->resize(static_cast<size_t>(len));
     for (int32_t i = 0; i < len; i++) {
-        rangeVec[i].min = static_cast<uint32_t>(rangeAr[i].min);
-        rangeVec[i].max = static_cast<uint32_t>(rangeAr[i].max);
+        (*_aidl_return)[i].minHz = static_cast<int32_t>(rangeAr[i].min);
+        (*_aidl_return)[i].maxHz = static_cast<int32_t>(rangeAr[i].max);
     }
 
-    delete[] rangeAr;
-    _hidl_cb(true, rangeVec);
-    return Void();
+    return ::ndk::ScopedAStatus::ok();
 }
 
-}  // namespace implementation
-}  // namespace V1_0
-}  // namespace ir
-}  // namespace hardware
-}  // namespace android
+::ndk::ScopedAStatus ConsumerIr::transmit(int32_t in_carrierFreqHz,
+                                          const std::vector<int32_t>& in_pattern) {
+    if (mDevice == nullptr) {
+        return ::ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_STATE);
+    }
+    if (in_carrierFreqHz <= 0) {
+        return ::ndk::ScopedAStatus::fromExceptionCode(EX_UNSUPPORTED_OPERATION);
+    }
+    int ret = mDevice->transmit(mDevice, in_carrierFreqHz, in_pattern.data(), in_pattern.size());
+    if (ret != 0) {
+        return ::ndk::ScopedAStatus::fromServiceSpecificError(ret);
+    }
+    return ::ndk::ScopedAStatus::ok();
+}
+
+}  // namespace aidl::android::hardware::ir
